@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Isha 💖 One Important Question</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:32px;
+  border-radius:22px;
+  text-align:center;
+  width:360px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+  z-index:2;
+}
+
+h1{color:#ff2f7d;}
+p{font-size:16px;}
+
+#timer{
+  margin:15px 0;
+  font-size:15px;
+  color:#ff2f7d;
+  font-weight:600;
+}
+
+button{
+  padding:12px 24px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  margin:8px;
+}
+
+#yes,#ofcourse{
+  background:#ff2f7d;
+  color:white;
+}
+
+#yes:hover,#ofcourse:hover{
+  transform:scale(1.1);
+}
+
+#no{
+  background:#ddd;
+  position:absolute;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c24a8e7c4.mp3?filename=romantic-love-ambient-112191.mp3">
+</audio>
+
+<div class="card">
+  <h1>Hey Isha 💕</h1>
+  <p>
+    Ek chhota sa sawaal hai 😌<br><br>
+    Will you be my Valentine<br>
+    <b>as a friend</b>? 🌸
+  </p>
+
+  <div id="timer">⏳ Valentine loading...</div>
+
+  <p style="font-size:14px">
+    ⚠️ Warning:<br>
+    Answer diye bina yahan se jaana mushkil hai 😏
+  </p>
+
+  <button id="yes">Yes 💖</button>
+  <button id="ofcourse">Of course 😳</button>
+</div>
+
+<button id="no">No 🙄</button>
+
+<script>
+// play music on first click (browser rule)
+document.body.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+// floating hearts
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(16+Math.random()*20)+"px";
+  h.style.animationDelay=Math.random()*6+"s";
+  document.body.appendChild(h);
+}
+
+// runaway No button
+const noBtn=document.getElementById("no");
+function moveNo(){
+  noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
+  noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+moveNo();
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("click",moveNo);
+
+// confetti blast
+function confettiBlast(){
+  for(let i=0;i<90;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+// send Instagram DM
+function sendDM(text){
+  confettiBlast();
+  setTimeout(()=>{
+    window.location.href=
+      "https://www.instagram.com/direct/new/?username=i_s_here_&text="
+      + encodeURIComponent(text);
+  },800);
+}
+
+document.getElementById("yes").onclick=()=>{
+  sendDM("Yes 😳💖 Isha here! Valentine as a friend sounds cute 😉");
+};
+
+document.getElementById("ofcourse").onclick=()=>{
+  sendDM("Of course 😌💖 Isha here! Valentine as a friend it is 🌸");
+};
+
+// Valentine countdown (14 Feb)
+const timerEl=document.getElementById("timer");
+const valentineDate=new Date(new Date().getFullYear(),1,14,0,0,0);
+
+setInterval(()=>{
+  const now=new Date();
+  let diff=valentineDate-now;
+
+  if(diff<=0){
+    timerEl.innerHTML="💘 It's Valentine’s Day!";
+    return;
+  }
+
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff/(1000*60*60))%24);
+  const m=Math.floor((diff/(1000*60))%60);
+  const s=Math.floor((diff/1000)%60);
+
+  timerEl.innerHTML=`⏳ ${d}d ${h}h ${m}m ${s}s left for Valentine 💖`;
+},1000);
+
+// prevent exit
+window.onbeforeunload=()=>{
+  return "Isha, bina answer diye jaa rahi ho? 😏";
+};
+</script>
+
+</body>
+</html>
